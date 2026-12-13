@@ -21,7 +21,7 @@ const blogs = [
         id: 3,
         title: "How Long Will Therapy Take?",
         excerpt: "How long until my problems are completely solved? A common question that frequents the mind of those who have started therapy or are considering doing so.",
-        image: "assets/blog3image.png",
+        image: "assets/blog3image.jpg",
         category: "Therapy",
         date: "July 7, 2026",
         link: "blog3"
