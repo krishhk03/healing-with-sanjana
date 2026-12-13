@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Sanjana Priya Mylraj</title>
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css?v=7">
+    <style>
+        .sanctuary-404 {
+            min-height: calc(100vh - 170px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 112px 1.25rem 56px;
+        }
+
+        .sanctuary-card {
+            width: 100%;
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr;
+            border-radius: 30px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 24px 60px rgba(15, 80, 82, 0.16), 0 4px 16px rgba(142, 124, 195, 0.12);
+        }
+
+        [data-theme="dark"] .sanctuary-card {
+            background: rgba(24, 28, 46, 0.86);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Left Visual Sanctuary Panel */
+        .sanctuary-visual {
+            position: relative;
+            padding: 3rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(240, 230, 255, 0.85), transparent 55%),
+                radial-gradient(circle at 85% 80%, rgba(224, 242, 254, 0.85), transparent 55%),
+                linear-gradient(155deg, #f4f7f4 0%, #eef5f4 52%, #f3effb 100%);
+            border-right: 1px solid rgba(15, 113, 115, 0.08);
+        }
+
+        [data-theme="dark"] .sanctuary-visual {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(35, 41, 70, 0.9), transparent 58%),
+                radial-gradient(circle at 85% 80%, rgba(15, 52, 96, 0.75), transparent 58%),
+                linear-gradient(155deg, #161b2e 0%, #172330 55%, #1d2038 100%);
+            border-right-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .watermark-404 {
+            position: absolute;
+            top: 1.4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-heading);
+            font-size: 6.2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: rgba(15, 113, 115, 0.07);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .watermark-404 {
+            color: rgba(123, 175, 177, 0.08);
+        }
+
+        .calm-orb-stage {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0 1.4rem;
+            z-index: 1;
+        }
+
+        .orb-breath-scale {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1);
+            animation: calm-pulse 8s ease-in-out infinite;
+        }
+
+        .orb-glow-aura {
+            position: absolute;
+            inset: 6px;
+            background: linear-gradient(135deg, var(--clr-soft-lavender), var(--clr-pastel-green));
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            filter: blur(20px);
+            opacity: 0.9;
+            pointer-events: none;
+            animation: morph 8s ease-in-out infinite, live-glow 5s ease-in-out infinite;
+            transition: opacity 4s ease, filter 4s ease;
+        }
+
+        .orb-morph-shape {
+            position: absolute;
+            inset: 16px;
+            background: linear-gradient(135deg, var(--clr-soft-lavender), var(--clr-pastel-green));
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                0 10px 30px rgba(142, 124, 195, 0.18),
+                0 0 28px rgba(123, 175, 177, 0.24);
+            pointer-events: none;
+            animation: morph 8s ease-in-out infinite;
+            transition: box-shadow 4s ease;
+        }
+
+        [data-theme="dark"] .orb-glow-aura {
+            background: linear-gradient(135deg, rgba(142, 124, 195, 0.45), rgba(15, 113, 115, 0.45));
+            opacity: 0.75;
+        }
+
+        [data-theme="dark"] .orb-morph-shape {
+            background: linear-gradient(135deg, var(--clr-soft-lavender), var(--clr-pastel-green));
+            border-color: rgba(123, 175, 177, 0.25);
+            box-shadow:
+                0 12px 34px rgba(0, 0, 0, 0.45),
+                0 0 32px rgba(123, 175, 177, 0.24);
+        }
+
+        .calm-orb-stage.is-inhaling .orb-breath-scale {
+            animation: none;
+            transform: scale(1.13);
+        }
+
+        .calm-orb-stage.is-inhaling .orb-glow-aura {
+            opacity: 1;
+            filter: blur(26px);
+        }
+
+        .calm-orb-stage.is-inhaling .orb-morph-shape {
+            box-shadow:
+                0 14px 40px rgba(142, 124, 195, 0.28),
+                0 0 42px rgba(123, 175, 177, 0.42);
+        }
+
+        .calm-orb-stage.is-holding .orb-breath-scale {
+            animation: none;
+            transform: scale(1.13);
+        }
+
+        .calm-orb-stage.is-holding .orb-glow-aura {
+            opacity: 0.96;
+            filter: blur(26px);
+        }
+
+        .calm-orb-stage.is-holding .orb-morph-shape {
+            box-shadow:
+                0 14px 40px rgba(142, 124, 195, 0.26),
+                0 0 38px rgba(123, 175, 177, 0.38);
+        }
+
+        .calm-orb-stage.is-exhaling .orb-breath-scale {
+            animation: none;
+            transform: scale(0.92);
+        }
+
+        .calm-orb-stage.is-exhaling .orb-glow-aura {
+            opacity: 0.65;
+            filter: blur(16px);
+        }
+
+        .calm-orb-stage.is-exhaling .orb-morph-shape {
+            box-shadow:
+                0 6px 20px rgba(142, 124, 195, 0.14),
+                0 0 18px rgba(123, 175, 177, 0.16);
+        }
+
+        @keyframes calm-pulse {
+            0%, 100% {
+                transform: scale(0.96);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes live-glow {
+            0%, 100% {
+                opacity: 0.7;
+                filter: blur(18px);
+            }
+            50% {
+                opacity: 1;
+                filter: blur(26px);
+            }
+        }
+
+        .botanical-svg {
+            position: relative;
+            z-index: 2;
+            width: 118px;
+            height: 118px;
+        }
+
+        .breath-cue {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand-primary);
+            min-height: 1.5rem;
+            margin-bottom: 0.85rem;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .breath-cue {
+            color: var(--brand-secondary);
+        }
+
+        .breath-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 0.86rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand-primary);
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(15, 113, 115, 0.22);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            z-index: 1;
+        }
+
+        .breath-toggle-btn:hover {
+            background: #ffffff;
+            border-color: var(--brand-primary);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(15, 113, 115, 0.12);
+        }
+
+        [data-theme="dark"] .breath-toggle-btn {
+            color: var(--brand-secondary);
+            background: rgba(27, 34, 52, 0.78);
+            border-color: rgba(123, 175, 177, 0.28);
+        }
+
+        [data-theme="dark"] .breath-toggle-btn:hover {
+            background: rgba(35, 43, 66, 0.95);
+            border-color: var(--brand-secondary);
+        }
+
+        .visual-caption {
+            margin-top: 1.25rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            max-width: 250px;
+            line-height: 1.55;
+            z-index: 1;
+        }
+
+        /* Right Content Panel */
+        .sanctuary-content {
+            padding: 3.1rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            width: fit-content;
+            padding: 0.38rem 0.95rem;
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+            background: rgba(15, 113, 115, 0.09);
+            border: 1px solid rgba(15, 113, 115, 0.16);
+            margin-bottom: 1.15rem;
+        }
+
+        [data-theme="dark"] .eyebrow-pill {
+            color: var(--brand-secondary);
+            background: rgba(123, 175, 177, 0.12);
+            border-color: rgba(123, 175, 177, 0.24);
+        }
+
+        .sanctuary-content h1 {
+            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .heading-accent {
+            width: 52px;
+            height: 3.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+            margin-bottom: 1.25rem;
+        }
+
+        .sanctuary-lead {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+            line-height: 1.75;
+            margin-bottom: 1.75rem;
+        }
+
+        .sanctuary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-soft-outline {
+            background: rgba(15, 113, 115, 0.06);
+            color: var(--brand-primary);
+            border: 1.5px solid rgba(15, 113, 115, 0.26);
+        }
+
+        .btn-soft-outline:hover {
+            background: rgba(15, 113, 115, 0.13);
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .btn-soft-outline {
+            background: rgba(123, 175, 177, 0.1);
+            color: var(--brand-secondary);
+            border-color: rgba(123, 175, 177, 0.3);
+        }
+
+        [data-theme="dark"] .btn-soft-outline:hover {
+            background: rgba(123, 175, 177, 0.18);
+            border-color: var(--brand-secondary);
+            color: var(--brand-secondary);
+        }
+
+        /* Quick Sanctuary Destinations */
+        .wayfinding-label {
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .wayfinding-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wayfinding-tile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0.9rem 0.95rem;
+            border-radius: 16px;
+            background: var(--bg-alt);
+            border: 1px solid var(--card-border);
+            transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .wayfinding-tile:hover {
+            transform: translateY(-2px);
+            border-color: rgba(15, 113, 115, 0.32);
+            box-shadow: 0 8px 20px rgba(15, 80, 82, 0.09);
+        }
+
+        [data-theme="dark"] .wayfinding-tile:hover {
+            border-color: rgba(123, 175, 177, 0.38);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .wayfinding-tile i {
+            font-size: 1rem;
+            color: var(--brand-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        [data-theme="dark"] .wayfinding-tile i {
+            color: var(--brand-secondary);
+        }
+
+        .wayfinding-title {
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .wayfinding-desc {
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .reassurance-note {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding-top: 1rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .reassurance-note i {
+            color: var(--brand-primary);
+        }
+
+        [data-theme="dark"] .reassurance-note i {
+            color: var(--brand-secondary);
+        }
+
+        @media (max-width: 860px) {
+            .sanctuary-card {
+                grid-template-columns: 1fr;
+                border-radius: 24px;
+            }
+
+            .sanctuary-visual {
+                border-right: none;
+                border-bottom: 1px solid var(--card-border);
+                padding: 2.25rem 1.5rem 2rem;
+            }
+
+            .watermark-404 {
+                font-size: 4.8rem;
+                top: 0.9rem;
+            }
+
+            .calm-orb-stage {
+                width: 176px;
+                height: 176px;
+                margin: 0.5rem 0 1rem;
+            }
+
+            .botanical-svg {
+                width: 96px;
+                height: 96px;
+            }
+
+            .sanctuary-content {
+                padding: 2.1rem 1.5rem;
+            }
+
+            .wayfinding-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sanctuary-404 {
+                padding: 96px 0.85rem 40px;
+            }
+
+            .sanctuary-actions {
+                flex-direction: column;
+            }
+
+            .sanctuary-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orb-breath-scale,
+            .orb-glow-aura,
+            .orb-morph-shape {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background 3D Particles / Blobs -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <!-- Navigation -->
+    <header id="header" class="header scrolled">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <span class="logo-text">Sanjana Priya Mylraj<span class="highlight"></span></span>
+            </a>
+
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container sanctuary-404">
+        <section class="sanctuary-card reveal-up active" aria-labelledby="not-found-heading">
+            <!-- Left Visual Calm Space -->
+            <div class="sanctuary-visual">
+                <span class="watermark-404" aria-hidden="true">404</span>
+
+                <div class="calm-orb-stage" id="calm-orb" aria-hidden="true">
+                    <div class="orb-breath-scale">
+                        <span class="orb-glow-aura"></span>
+                        <span class="orb-morph-shape"></span>
+                        <svg class="botanical-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="tealLeafGrad" x1="20" y1="15" x2="98" y2="105" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0f7173" />
+                                <stop offset="100%" stop-color="#7bafb1" />
+                            </linearGradient>
+                            <linearGradient id="softHorizonGrad" x1="24" y1="86" x2="96" y2="86" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7bafb1" stop-opacity="0.2" />
+                                <stop offset="50%" stop-color="#0f7173" stop-opacity="0.6" />
+                                <stop offset="100%" stop-color="#7bafb1" stop-opacity="0.2" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Gentle horizon & ripples -->
+                        <path d="M22 86C42 82 78 82 98 86" stroke="url(#softHorizonGrad)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M34 95C49 92 71 92 86 95" stroke="url(#softHorizonGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Central stem & balanced leaves (growth & equilibrium) -->
+                        <path d="M60 84V34" stroke="url(#tealLeafGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M60 34C60 24 68 18 75 19C76 26 70 34 60 34Z" fill="#7bafb1" fill-opacity="0.35" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M60 56C47 56 36 47 36 36C47 36 58 45 60 56Z" fill="#7bafb1" fill-opacity="0.28" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M60 66C73 66 84 57 84 46C73 46 62 55 60 66Z" fill="#0f7173" fill-opacity="0.16" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
+                        <!-- Soft floating dot -->
+                        <circle cx="44" cy="27" r="2.5" fill="#7bafb1" fill-opacity="0.7"/>
+                    </svg>
+                    </div>
+                </div>
+
+                <p class="breath-cue" id="breath-cue" aria-live="polite">A quiet pause before you continue</p>
+
+                <button type="button" class="breath-toggle-btn" id="breath-toggle">
+                    <i class="fa-solid fa-wind"></i>
+                    <span>Try a 12s Calm Breath</span>
+                </button>
+
+                <p class="visual-caption">
+                    Therapy meets you where you are — even on an unexpected turn.
+                </p>
+            </div>
+
+            <!-- Right Empathetic Guidance -->
+            <div class="sanctuary-content">
+                <span class="eyebrow-pill">
+                    <i class="fa-regular fa-compass"></i> 404 &bull; Quiet Detour
+                </span>
+
+                <h1 id="not-found-heading">Page not found</h1>
+                <div class="heading-accent" aria-hidden="true"></div>
+
+                <p class="sanctuary-lead">
+                    Not every path leads where we expected — and that’s okay. The page you’re looking for doesn’t exist or may have moved, but you’re always welcome back in a safe, supportive space.
+                </p>
+
+                <div class="sanctuary-actions">
+                    <a href="/" class="btn btn-primary btn-3d">
+                        <i class="fa-solid fa-arrow-left"></i> Go back to homepage
+                    </a>
+                    <a href="/#book" class="btn btn-soft-outline">
+                        <i class="fa-regular fa-calendar-check"></i> Book a Session
+                    </a>
+                </div>
+
+                <div class="wayfinding-label">Or explore directly</div>
+                <nav class="wayfinding-grid" aria-label="Helpful sections">
+                    <a href="/#about" class="wayfinding-tile">
+                        <i class="fa-regular fa-user"></i>
+                        <span class="wayfinding-title">About Sanjana</span>
+                        <span class="wayfinding-desc">Approach &amp; modalities</span>
+                    </a>
+                    <a href="/#blogs" class="wayfinding-tile">
+                        <i class="fa-regular fa-newspaper"></i>
+                        <span class="wayfinding-title">Read Blogs</span>
+                        <span class="wayfinding-desc">Therapy insights</span>
+                    </a>
+                    <a href="/#contact" class="wayfinding-tile">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span class="wayfinding-title">Get in Touch</span>
+                        <span class="wayfinding-desc">Queries &amp; support</span>
+                    </a>
+                </nav>
+
+                <div class="reassurance-note">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Online counselling in English, Tamil &amp; Hindi &bull; 100% Confidential</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Sanjana Priya Mylraj. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Theme toggle synced with main site
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = themeToggle.querySelector('i');
+
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            htmlElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlElement.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-theme') === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+
+        // Optional guided 4-4-4 breathing pause with live countdown
+        const calmOrb = document.getElementById('calm-orb');
+        const breathCue = document.getElementById('breath-cue');
+        const breathBtn = document.getElementById('breath-toggle');
+        const breathBtnLabel = breathBtn.querySelector('span');
+        let breathInterval = null;
+        let isBreathing = false;
+
+        const breathPhases = [
+            { label: 'Inhale slowly…', className: 'is-inhaling', seconds: 4 },
+            { label: 'Hold gently…', className: 'is-holding', seconds: 4 },
+            { label: 'Exhale softly…', className: 'is-exhaling', seconds: 4 }
+        ];
+
+        function clearBreathState() {
+            if (breathInterval) {
+                clearInterval(breathInterval);
+                breathInterval = null;
+            }
+            calmOrb.classList.remove('is-inhaling', 'is-holding', 'is-exhaling');
+        }
+
+        function stopBreathing() {
+            clearBreathState();
+            isBreathing = false;
+            breathCue.textContent = 'A quiet pause before you continue';
+            breathBtnLabel.textContent = 'Try a 12s Calm Breath';
+        }
+
+        function applyPhase(phaseIndex, remainingSeconds) {
+            const phase = breathPhases[phaseIndex];
+            calmOrb.classList.remove('is-inhaling', 'is-holding', 'is-exhaling');
+            calmOrb.classList.add(phase.className);
+            breathCue.textContent = `${phase.label} (${remainingSeconds}s)`;
+        }
+
+        function startBreathing() {
+            clearBreathState();
+            isBreathing = true;
+            breathBtnLabel.textContent = 'Pause Exercise';
+
+            let phaseIndex = 0;
+            let remaining = breathPhases[0].seconds;
+
+            requestAnimationFrame(() => {
+                applyPhase(phaseIndex, remaining);
+            });
+
+            breathInterval = setInterval(() => {
+                remaining -= 1;
+                if (remaining > 0) {
+                    applyPhase(phaseIndex, remaining);
+                    return;
+                }
+
+                phaseIndex += 1;
+                if (phaseIndex < breathPhases.length) {
+                    remaining = breathPhases[phaseIndex].seconds;
+                    applyPhase(phaseIndex, remaining);
+                    return;
+                }
+
+                clearBreathState();
+                isBreathing = false;
+                breathCue.textContent = 'Whenever you’re ready, welcome back.';
+                breathBtnLabel.textContent = 'Breathe Again';
+            }, 1000);
+        }
+
+        breathBtn.addEventListener('click', () => {
+            if (isBreathing) {
+                stopBreathing();
+            } else {
+                startBreathing();
+            }
+        });
+    </script>
+</body>
+</html>

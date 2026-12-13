@@ -159,13 +159,13 @@ document.addEventListener('DOMContentLoaded', () => {
     /* 3D card hover/tilt behavior removed — intentional no-op to keep cards static */
 
     /* ==========================================
-       Render Blogs from Data
+       Render & Filter Blogs (preserving static HTML links)
     ========================================== */
     const blogsContainer = document.getElementById('blogs-container');
     const categoryFilters = document.querySelectorAll('.filter-btn');
     const searchInput = document.getElementById('blog-search');
 
-    // Function to render blogs
+    // Function to render blogs when no matching static cards are present
     function renderBlogs(blogsToRender) {
         blogsContainer.innerHTML = '';
         
@@ -177,8 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
         blogsToRender.forEach((blog, index) => {
             const delay = index * 0.1;
             const blogCard = `
-                <article class="blog-card reveal-up active" style="transition-delay: ${delay}s">
-                    <img src="${blog.image}" alt="${blog.title}" class="blog-image">
+                <article class="blog-card reveal-up active" data-category="${blog.category}" style="transition-delay: ${delay}s">
+                    <img src="${blog.image}" alt="${blog.title}" class="blog-image" loading="lazy" decoding="async">
                     <div class="blog-content">
                         <div class="blog-meta">
                             <span class="blog-category">${blog.category}</span>
@@ -194,9 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initial render (Assuming 'blogs' array is available from blog-data.js)
-    if (typeof blogs !== 'undefined') {
-        renderBlogs(blogs);
+    if (blogsContainer) {
+        const staticCards = Array.from(blogsContainer.querySelectorAll('.blog-card'));
+        const hasStaticCards = staticCards.length > 0 && (typeof blogs === 'undefined' || staticCards.length >= blogs.length);
+
+        if (!hasStaticCards && typeof blogs !== 'undefined') {
+            renderBlogs(blogs);
+        }
 
         /* ==========================================
            Blog Filtering & Searching
@@ -204,7 +208,45 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentCategory = 'all';
         let searchQuery = '';
 
+        function filterStaticCards() {
+            const lowerQuery = searchQuery.toLowerCase();
+            let visibleCount = 0;
+
+            staticCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category') || (card.querySelector('.blog-category')?.textContent.trim() ?? '');
+                const title = card.querySelector('.blog-title')?.textContent.toLowerCase() ?? '';
+                const excerpt = card.querySelector('.blog-excerpt')?.textContent.toLowerCase() ?? '';
+
+                const matchesCategory = currentCategory === 'all' || cardCategory === currentCategory;
+                const matchesQuery = !lowerQuery || title.includes(lowerQuery) || excerpt.includes(lowerQuery);
+                const isVisible = matchesCategory && matchesQuery;
+
+                card.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleCount++;
+            });
+
+            let emptyMsg = blogsContainer.querySelector('.blogs-empty-message');
+            if (visibleCount === 0) {
+                if (!emptyMsg) {
+                    emptyMsg = document.createElement('p');
+                    emptyMsg.className = 'blogs-empty-message';
+                    emptyMsg.style.cssText = 'grid-column: 1/-1; text-align: center; color: var(--text-muted);';
+                    emptyMsg.textContent = 'No blogs found matching your criteria.';
+                    blogsContainer.appendChild(emptyMsg);
+                }
+                emptyMsg.style.display = '';
+            } else if (emptyMsg) {
+                emptyMsg.style.display = 'none';
+            }
+        }
+
         function filterBlogs() {
+            if (hasStaticCards) {
+                filterStaticCards();
+                return;
+            }
+            if (typeof blogs === 'undefined') return;
+
             let filtered = blogs;
 
             if (currentCategory !== 'all') {
@@ -227,18 +269,20 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', (e) => {
                 // Update active state
                 categoryFilters.forEach(f => f.classList.remove('active'));
-                e.target.classList.add('active');
+                e.currentTarget.classList.add('active');
 
-                currentCategory = e.target.getAttribute('data-filter');
+                currentCategory = e.currentTarget.getAttribute('data-filter');
                 filterBlogs();
             });
         });
 
         // Search Input
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value.trim();
-            filterBlogs();
-        });
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                filterBlogs();
+            });
+        }
     }
 
 });
