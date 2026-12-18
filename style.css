@@ -348,6 +348,8 @@ img {
     font-weight: 700;
     margin-right: 0.75rem;
     padding: 0 0.25rem;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .nav-menu {
@@ -355,17 +357,20 @@ img {
     align-items: center;
     flex: 1;
     justify-content: flex-end;
+    min-width: 0;
 }
 
 .nav-controls {
     display: flex;
     align-items: center;
+    gap: 0.35rem;
     margin-left: 1rem;
+    flex-shrink: 0;
 }
 
 .nav-list {
     display: flex;
-    gap: 2rem;
+    gap: 1.75rem;
     align-items: center;
     width: auto;
     justify-content: flex-end;
@@ -376,6 +381,7 @@ img {
     font-weight: 500;
     position: relative;
     padding: 0.5rem 0;
+    white-space: nowrap;
 }
 
 .nav-link::after {
@@ -399,6 +405,9 @@ img {
     color: white !important;
     padding: 0.6rem 1.2rem;
     border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
 }
 
 .nav-list .btn-nav {
@@ -475,6 +484,10 @@ img {
     transform-origin: top right;
     transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
     z-index: 2500;
+}
+
+.theme-menu[hidden] {
+    display: none;
 }
 
 .theme-menu.open {
@@ -1448,13 +1461,21 @@ img {
    Responsive Design
 ========================================== */
 @media (max-width: 1180px) and (min-width: 992px) {
+    .logo {
+        font-size: 1.45rem;
+    }
+
     .nav-list {
-        gap: 1.25rem;
+        gap: 1.15rem;
     }
 
     .nav-link {
         white-space: nowrap;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
+    }
+
+    .btn-nav {
+        padding: 0.55rem 1.05rem;
     }
 }
 

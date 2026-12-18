@@ -44,6 +44,7 @@
 
         const menu = document.createElement('div');
         menu.className = 'theme-menu';
+        menu.hidden = true;
         menu.setAttribute('role', 'menu');
         menu.setAttribute('aria-label', 'Choose theme');
 
@@ -84,6 +85,7 @@
         }
 
         function setMenuOpen(open) {
+            menu.hidden = !open;
             menu.classList.toggle('open', open);
             themeToggle.setAttribute('aria-expanded', String(open));
 
