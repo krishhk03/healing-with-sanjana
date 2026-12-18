@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MCBNBPK"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDQJJ7DB"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +17,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -205,19 +208,25 @@
         }
 
         @keyframes calm-pulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: scale(0.96);
             }
+
             50% {
                 transform: scale(1.04);
             }
         }
 
         @keyframes live-glow {
-            0%, 100% {
+
+            0%,
+            100% {
                 opacity: 0.7;
                 filter: blur(18px);
             }
+
             50% {
                 opacity: 1;
                 filter: blur(26px);
@@ -510,6 +519,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .orb-breath-scale,
             .orb-glow-aura,
             .orb-morph-shape {
@@ -518,6 +528,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Background 3D Particles / Blobs -->
@@ -551,28 +562,35 @@
                         <span class="orb-glow-aura"></span>
                         <span class="orb-morph-shape"></span>
                         <svg class="botanical-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="tealLeafGrad" x1="20" y1="15" x2="98" y2="105" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0f7173" />
-                                <stop offset="100%" stop-color="#7bafb1" />
-                            </linearGradient>
-                            <linearGradient id="softHorizonGrad" x1="24" y1="86" x2="96" y2="86" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#7bafb1" stop-opacity="0.2" />
-                                <stop offset="50%" stop-color="#0f7173" stop-opacity="0.6" />
-                                <stop offset="100%" stop-color="#7bafb1" stop-opacity="0.2" />
-                            </linearGradient>
-                        </defs>
-                        <!-- Gentle horizon & ripples -->
-                        <path d="M22 86C42 82 78 82 98 86" stroke="url(#softHorizonGrad)" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M34 95C49 92 71 92 86 95" stroke="url(#softHorizonGrad)" stroke-width="1.5" stroke-linecap="round"/>
-                        <!-- Central stem & balanced leaves (growth & equilibrium) -->
-                        <path d="M60 84V34" stroke="url(#tealLeafGrad)" stroke-width="2.4" stroke-linecap="round"/>
-                        <path d="M60 34C60 24 68 18 75 19C76 26 70 34 60 34Z" fill="#7bafb1" fill-opacity="0.35" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
-                        <path d="M60 56C47 56 36 47 36 36C47 36 58 45 60 56Z" fill="#7bafb1" fill-opacity="0.28" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
-                        <path d="M60 66C73 66 84 57 84 46C73 46 62 55 60 66Z" fill="#0f7173" fill-opacity="0.16" stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round"/>
-                        <!-- Soft floating dot -->
-                        <circle cx="44" cy="27" r="2.5" fill="#7bafb1" fill-opacity="0.7"/>
-                    </svg>
+                            <defs>
+                                <linearGradient id="tealLeafGrad" x1="20" y1="15" x2="98" y2="105"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0f7173" />
+                                    <stop offset="100%" stop-color="#7bafb1" />
+                                </linearGradient>
+                                <linearGradient id="softHorizonGrad" x1="24" y1="86" x2="96" y2="86"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#7bafb1" stop-opacity="0.2" />
+                                    <stop offset="50%" stop-color="#0f7173" stop-opacity="0.6" />
+                                    <stop offset="100%" stop-color="#7bafb1" stop-opacity="0.2" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Gentle horizon & ripples -->
+                            <path d="M22 86C42 82 78 82 98 86" stroke="url(#softHorizonGrad)" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M34 95C49 92 71 92 86 95" stroke="url(#softHorizonGrad)" stroke-width="1.5"
+                                stroke-linecap="round" />
+                            <!-- Central stem & balanced leaves (growth & equilibrium) -->
+                            <path d="M60 84V34" stroke="url(#tealLeafGrad)" stroke-width="2.4" stroke-linecap="round" />
+                            <path d="M60 34C60 24 68 18 75 19C76 26 70 34 60 34Z" fill="#7bafb1" fill-opacity="0.35"
+                                stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M60 56C47 56 36 47 36 36C47 36 58 45 60 56Z" fill="#7bafb1" fill-opacity="0.28"
+                                stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M60 66C73 66 84 57 84 46C73 46 62 55 60 66Z" fill="#0f7173" fill-opacity="0.16"
+                                stroke="url(#tealLeafGrad)" stroke-width="2" stroke-linejoin="round" />
+                            <!-- Soft floating dot -->
+                            <circle cx="44" cy="27" r="2.5" fill="#7bafb1" fill-opacity="0.7" />
+                        </svg>
                     </div>
                 </div>
 
@@ -598,7 +616,8 @@
                 <div class="heading-accent" aria-hidden="true"></div>
 
                 <p class="sanctuary-lead">
-                    Not every path leads where we expected — and that’s okay. The page you’re looking for doesn’t exist or may have moved, but you’re always welcome back in a safe, supportive space.
+                    Not every path leads where we expected — and that’s okay. The page you’re looking for doesn’t exist
+                    or may have moved, but you’re always welcome back in a safe, supportive space.
                 </p>
 
                 <div class="sanctuary-actions">
@@ -753,4 +772,5 @@
         });
     </script>
 </body>
+
 </html>
