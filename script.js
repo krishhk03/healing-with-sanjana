@@ -31,37 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ========================================== */
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    /* ==========================================
-       Theme Toggle (Dark/Light Mode)
-    ========================================== */
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    const themeIcon = themeToggle.querySelector('i');
-
-    // Check for saved user preference, if any, on load of the website
-    const currentTheme = localStorage.getItem('theme');
-    if (currentTheme) {
-        htmlElement.setAttribute('data-theme', currentTheme);
-        if (currentTheme === 'dark') {
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        }
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        // Fallback to system preference
-        htmlElement.setAttribute('data-theme', 'dark');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-    }
-
-    themeToggle.addEventListener('click', () => {
-        if (htmlElement.getAttribute('data-theme') === 'dark') {
-            htmlElement.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-            themeIcon.classList.replace('fa-sun', 'fa-moon');
-        } else {
-            htmlElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        }
-    });
+    /* Theme switching (Light / Dark / System) is handled by theme.js */
 
     /* ==========================================
        Mobile Menu Toggle
